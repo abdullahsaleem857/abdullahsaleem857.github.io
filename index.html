@@ -690,8 +690,8 @@ jobs:
 
 <div class="contact-meta contact-clocks-grid">
 <div class="meta-pill lhr-clock-pill"><span>Lahore · PKT (UTC+5)</span><strong class="mono" id="lahoreClock">--:--:--</strong><small id="lahoreDate">Asia/Karachi</small></div>
-<div class="meta-pill lhr-clock-pill"><span>US East / West</span><strong class="mono" id="usClock">--:--</strong><small id="usSub">EST · PST</small></div>
-<div class="meta-pill lhr-clock-pill"><span>Saudi &amp; Dubai</span><strong class="mono" id="gulfClock">--:--</strong><small id="gulfSub">KSA (UTC+3) · GST (UTC+4)</small></div>
+<div class="meta-pill lhr-clock-pill"><span>US · ET</span><strong class="mono" id="usClock">--:--:--</strong><small id="usDate">America/New_York</small></div>
+<div class="meta-pill lhr-clock-pill"><span>Saudi · KSA (UTC+3)</span><strong class="mono" id="gulfClock">--:--:--</strong><small id="gulfDate">Asia/Riyadh</small></div>
 </div>
 <div class="contact-focus-bar">
 <span>Focus</span>
@@ -702,7 +702,7 @@ jobs:
 <span class="k">Open to opportunities</span>
 <h3>Roles &amp; work arrangements I’m available for</h3>
 <ul>
-<li><strong>Target roles:</strong> Senior Software QA Engineer, QA Analyst, Automation QA, Software Test Engineer, QA Manager / QA Lead, and Project Manager</li>
+<li><strong>Target roles:</strong> Senior Software QA Engineer, QA Analyst, Automation QA, Software Test Engineer, QA Manager / QA Lead, Project Manager, and Scrum Master / Release Manager</li>
 <li><strong>Engagement types:</strong> Full-time, part-time, and project or contract-based roles</li>
 <li><strong>Work modes &amp; time zones:</strong> Remote jobs (flexible across <strong>UK</strong>, <strong>Australia</strong>, <strong>US</strong>, and <strong>Germany</strong> time zones) and onsite/hybrid roles in <strong>Lahore</strong></li>
 <li><strong>Relocation &amp; Gulf / UAE:</strong> Open to onsite roles in the <strong>UAE</strong> and willing to relocate across the <strong>UAE</strong>, <strong>Gulf</strong>, <strong>Saudi Arabia</strong>, and <strong>Oman</strong></li>
@@ -913,28 +913,28 @@ try{navigator.clipboard.writeText(val).then(ok,function(){b.textContent="Select 
 catch(e){b.textContent="Select manually"}
 });
 });
-function fmtZoneTime(date,tz,opts){
+function fmtZone(date,tz,opts){
 return new Intl.DateTimeFormat("en-US",Object.assign({timeZone:tz},opts)).format(date);
 }
 function updateWorldClocks(){
 var now=new Date();
 var lhrEl=$("#lahoreClock"),lhrDateEl=$("#lahoreDate");
-var usEl=$("#usClock"),usSubEl=$("#usSub");
-var gulfEl=$("#gulfClock"),gulfSubEl=$("#gulfSub");
+var usEl=$("#usClock"),usDateEl=$("#usDate");
+var gulfEl=$("#gulfClock"),gulfDateEl=$("#gulfDate");
 try{
-if(lhrEl)lhrEl.textContent=fmtZoneTime(now,"Asia/Karachi",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
-if(lhrDateEl)lhrDateEl.textContent=fmtZoneTime(now,"Asia/Karachi",{weekday:"short",month:"short",day:"numeric"})+" · PKT (UTC+5)";
+if(lhrEl)lhrEl.textContent=fmtZone(now,"Asia/Karachi",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
+if(lhrDateEl)lhrDateEl.textContent=fmtZone(now,"Asia/Karachi",{weekday:"short",month:"short",day:"numeric",year:"numeric"})+" · PKT (UTC+5)";
 if(usEl){
-var est=fmtZoneTime(now,"America/New_York",{hour:"numeric",minute:"2-digit",hour12:true});
-var pst=fmtZoneTime(now,"America/Los_Angeles",{hour:"numeric",minute:"2-digit",hour12:true});
-usEl.textContent=est+" EST";
-if(usSubEl)usSubEl.textContent=pst+" PST · US East / West";
+var etParts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true,timeZoneName:"short"}).formatToParts(now);
+var pMap={},i;
+for(i=0;i<etParts.length;i++)pMap[etParts[i].type]=etParts[i].value;
+var etAbbr=pMap.timeZoneName||"ET";
+usEl.textContent=pMap.hour+":"+pMap.minute+":"+pMap.second+" "+pMap.dayPeriod+" "+etAbbr;
+if(usDateEl)usDateEl.textContent=fmtZone(now,"America/New_York",{weekday:"short",month:"short",day:"numeric",year:"numeric"})+" · "+etAbbr;
 }
 if(gulfEl){
-var ksa=fmtZoneTime(now,"Asia/Riyadh",{hour:"numeric",minute:"2-digit",hour12:true});
-var dxb=fmtZoneTime(now,"Asia/Dubai",{hour:"numeric",minute:"2-digit",hour12:true});
-gulfEl.textContent=ksa+" KSA";
-if(gulfSubEl)gulfSubEl.textContent=dxb+" Dubai (GST)";
+gulfEl.textContent=fmtZone(now,"Asia/Riyadh",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true})+" KSA";
+if(gulfDateEl)gulfDateEl.textContent=fmtZone(now,"Asia/Riyadh",{weekday:"short",month:"short",day:"numeric",year:"numeric"})+" · AST (UTC+3)";
 }
 }catch(e){
 var utcMs=now.getTime()+(now.getTimezoneOffset()*60000);
@@ -946,8 +946,8 @@ h=h%12||12;
 return pad(h)+":"+pad(m)+":"+pad(s)+" "+ap;
 };
 if(lhrEl)lhrEl.textContent=fmtOff(5);
-if(usEl)usEl.textContent=fmtOff(-5).replace(/:\d{2} /," ")+" EST";
-if(gulfEl)gulfEl.textContent=fmtOff(3).replace(/:\d{2} /," ")+" KSA";
+if(usEl)usEl.textContent=fmtOff(-5)+" EST";
+if(gulfEl)gulfEl.textContent=fmtOff(3)+" KSA";
 }
 }
 updateWorldClocks();
