@@ -414,6 +414,7 @@ footer{border-top:1px solid var(--bd);padding:30px 0;color:var(--mu);font-size:.
 <tr><td>TC-301</td><td>REQ-03 Payment</td><td>Card declined</td><td>Order not created, clear message, cart kept</td><td>Negative</td><td class="pa">Pass</td></tr>
 <tr><td>TC-302</td><td>REQ-03 Payment</td><td>Back button after payment</td><td>No duplicate charge</td><td>Negative</td><td class="rv">Blocked</td></tr>
 </tbody></table></div>
+<p class="lead" style="margin:6px 0 12px;font-size:.9rem">Executed reflects the full sample run; Filtered view updates with the result filter above.</p>
 <div class="tw"><table id="rtmTable" style="min-width:520px">
 <thead><tr><th>Requirement</th><th>Test cases</th><th>Executed</th><th>Open defects</th><th>Filtered view</th></tr></thead>
 <tbody>
@@ -579,7 +580,7 @@ test('rejects a booking with a missing required field', async ({ request }) => {
   const res = await request.post(`${BASE}/booking`, { data: { firstname: 'Test' } });
   expect(res.status()).toBeGreaterThanOrEqual(400);
 });</script>
-<script type="text/plain" id="c-sql">-- Reconcile bookings created through the API with what is stored.
+<script type="text/plain" id="c-sql">-- Illustrative pattern: replace api_audit_log and bookings with your test tables.
 -- Any row returned is a mismatch worth investigating.
 SELECT a.booking_id,
        a.total_price AS api_total,
@@ -686,7 +687,7 @@ var PROJ=[
 ["Backend","PSS","Patient Scheduler Service","A Java backend service that triggers alerts and program evaluations on schedule. I tested timing, triggers and downstream results.",[]],
 ["Backend","SMS service","SMS Send Service","Sends automated messages to patients and reads their replies, orchestrated through Camunda.",[]],
 ["Backend","PES","Patient Evaluation Service","Evaluates which conditions a patient has, then decides which programs they qualify for and which risk criteria apply.",[]],
-["AI","LLM testing","SMS Agent model","Reads long patient replies and normalizes them to one valid option. I tested accuracy, safety and consistency.",["See the AI and LLM testing tab"]],
+["AI","LLM testing","SMS Agent model","Reads long patient replies and normalizes them to one valid option. I tested accuracy, safety and consistency.",["See the AI QA tab"]],
 ["E-commerce","Online marketplace","<a href=\"https://www.cybermart.pk/\" target=\"_blank\" rel=\"noopener\">CyberMart →</a>","An online marketplace for Pakistan, in the style of Amazon or Daraz. Tested catalogue, search, cart, checkout and orders.",["Selenium with Java","Postman and SQL"]],
 ["E-commerce","Mobile commerce","<a href=\"https://wisemarket.com.pk/\" target=\"_blank\" rel=\"noopener\">WiseMarket →</a>","An online platform for buying mobile phones in Pakistan, similar to PriceOye.",[]],
 ["Mobile","Android and iOS","Titu Star, VPN apps and more","Tested a short-video social app, VPN apps and other mobile applications.",[]],
@@ -710,10 +711,11 @@ var filtered=PROJ.filter(function(p){
  return categoryMatch && haystack.indexOf(projectQuery.toLowerCase())!==-1;
 });
 $("#projectCount").textContent=filtered.length+" project"+(filtered.length===1?"":"s");
-$("#proj").innerHTML=filtered.length?filtered.map(function(p){return '<div class="card"><span class="k">'+p[0]+" · "+p[1]+"</span><h3>"+p[2]+"</h3><p>"+p[3]+"</p>"+(p[4].length?"<ul>"+p[4].map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>":"")+"</div>"}).join(""):'<div class="empty-state">No matching projects. Try another keyword or category.</div>';
+$("#proj").innerHTML=filtered.length?filtered.map(function(p){return '<div class="card"><span class="k">'+p[0]+" · "+p[1]+"</span><h3>"+p[2]+"</h3><p>"+p[3]+"</p>"+(p[4].length?"<ul>"+p[4].map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>":"")+"</div>"}).join(""):'<div class="empty-state">No matching projects. Try another keyword or category.<br><button class="f" type="button" id="resetProjects" style="margin-top:12px">Reset filters</button></div>';
 }
 $("#flt").addEventListener("click",function(e){var b=e.target.closest(".f");if(!b)return;cur=b.dataset.c;drawP()});
 $("#projectSearch").addEventListener("input",function(e){projectQuery=e.target.value.trim();drawP()});
+$("#proj").addEventListener("click",function(e){if(!e.target.closest("#resetProjects"))return;cur="All";projectQuery="";$("#projectSearch").value="";drawP()});
 drawP();
 /* tabs */
 var validPanels=ids.concat(["contact"]);
@@ -731,7 +733,7 @@ tl.forEach(function(t){var on=t.dataset.t===id;t.setAttribute("aria-selected",on
 var cp=$(".contact-pill");
 if(cp)cp.setAttribute("aria-current",id==="contact"?"page":"false");
 validPanels.forEach(function(i){document.getElementById(i).hidden=i!==id});
-if(id==="samples"&&parts[1])selectSample(parts[1]);
+if(id==="samples")selectSample(parts[1]||"ui");
 if(id==="home")counts();
 }
 tl.forEach(function(t,i){
@@ -884,7 +886,7 @@ if(!RM&&"IntersectionObserver"in window){
 var io=new IntersectionObserver(function(entries){
 entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}});
 },{threshold:0.08});
-document.querySelectorAll(".card").forEach(function(c){c.classList.add("reveal");io.observe(c)});
+document.querySelectorAll("#home .card").forEach(function(c){c.classList.add("reveal");io.observe(c)});
 }
 /* Back-to-top control */
 var topButton=document.createElement("button");
