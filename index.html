@@ -82,12 +82,16 @@ body.light .tab[aria-selected="true"]{color:#111827}
 .meta-pill span{font:.75rem "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mu)}
 .meta-pill strong{font:600 1rem "Space Grotesk",sans-serif;color:var(--tx)}
 @media(max-width:700px){.contact-meta{grid-template-columns:1fr}}
-.contact-extras{display:grid;grid-template-columns:1.25fr .95fr;gap:14px;margin-top:14px}
-.quick-copy-row{display:flex;flex-wrap:wrap;gap:10px}
-.tz-note{margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}
-.starter-box{margin:14px 0 0;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:rgba(6,8,16,.38);color:var(--mu);font-size:.86rem;line-height:1.55}
-body.light .starter-box{background:rgba(15,23,42,.03)}
-@media(max-width:760px){.contact-extras{grid-template-columns:1fr}}
+.contact-hero-card{padding:44px 36px;text-align:left}
+.contact-hero-card .eyebrow,.contact-hero-card .h2,.contact-hero-card .lead{text-align:center}
+.contact-hero-card .contact-links{margin-top:22px}
+.lhr-clock-pill small{color:var(--mu);font:.76rem "JetBrains Mono",monospace;margin-top:2px}
+.collab-inside{margin-top:24px;padding-top:22px;border-top:1px solid var(--bd);text-align:left}
+.collab-inside h3{font-size:1.18rem;margin-bottom:10px}
+.collab-inside ul{margin:8px 0 0;padding-left:18px;color:var(--mu);font-size:.95rem}
+.collab-inside li{margin-bottom:6px}
+.collab-overlap{margin:12px 0 0;color:var(--mu);font-size:.9rem}
+@media(max-width:700px){.contact-hero-card{padding:32px 20px}}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 /* panels */
 .panel{padding:56px 0 80px;animation:in .45s cubic-bezier(.2,.7,.2,1)}
@@ -675,19 +679,19 @@ jobs:
 </section>
 
 <section class="panel" role="tabpanel" id="contact" hidden>
-<div class="big">
+<div class="big contact-hero-card">
 <div class="eyebrow">Contact</div>
 <h2 class="h2">Let’s build <span class="grad">quality</span> together</h2>
 <p class="lead" style="margin-inline:auto">Hiring for a QA automation, release or AI QA role, or need help with testing? The quickest way to reach me is WhatsApp or email.</p>
 <div class="contact-links"><a class="clink" href="https://wa.me/923049523688" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.64-.93-2.25-.25-.59-.5-.51-.68-.52h-.58c-.2 0-.52.08-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.71.63.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.08-.12-.28-.2-.58-.35zM12 2a10 10 0 0 0-8.66 15L2 22l5.14-1.35A10 10 0 1 0 12 2zm0 18.17a8.15 8.15 0 0 1-4.16-1.14l-.3-.18-3.05.8.81-2.97-.2-.31A8.17 8.17 0 1 1 12 20.17z"/></svg><span>WhatsApp me</span></a><a class="clink" href="mailto:abdullahsaleem857@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><span>Send an email</span></a><a class="clink" href="https://linkedin.com/in/abdullah-saleem-b92b50188" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg><span>LinkedIn</span></a></div>
-</div>
+
 <div class="contact-meta">
 <div class="meta-pill"><span>Location</span><strong>Lahore, Pakistan (PKT)</strong></div>
-<div class="meta-pill"><span>Response time</span><strong>Same day</strong></div>
+<div class="meta-pill lhr-clock-pill"><span>Lahore time right now</span><strong class="mono" id="lahoreClock">--:--:--</strong><small id="lahoreDate">Asia/Karachi · UTC+5</small></div>
 <div class="meta-pill"><span>Focus</span><strong>QA Automation · Release · AI QA</strong></div>
 </div>
-<div class="contact-extras">
-<div class="card">
+
+<div class="collab-inside">
 <span class="k">How we can collaborate</span>
 <h3>Ways to work together</h3>
 <ul>
@@ -695,22 +699,7 @@ jobs:
 <li>Playwright test automation setup, API &amp; DB validation, or CI/CD test integration</li>
 <li>Release readiness reviews, test strategy, and production bug triage</li>
 </ul>
-<div class="tz-note">
-<span class="k" style="margin-top:16px;margin-bottom:6px">Availability &amp; overlap (PKT · UTC+5)</span>
-<p style="margin:0;font-size:.9rem">Based in Lahore (PKT). Flexible overlap windows for <strong>UK / EU</strong> mornings-to-afternoons and <strong>US (EST/PST)</strong> early morning or evening syncs.</p>
-</div>
-</div>
-<div class="card">
-<span class="k">Direct details &amp; outreach</span>
-<h3>Quick copy &amp; recruiter starter</h3>
-<p style="margin-bottom:12px">Copy contact info or grab a quick message starter to send over:</p>
-<div class="quick-copy-row">
-<button class="copy" type="button" id="copyEmailBtn" data-copy="abdullahsaleem857@gmail.com">Copy email</button>
-<button class="copy" type="button" id="copyWaBtn" data-copy="+923049523688">Copy WhatsApp</button>
-<button class="copy" type="button" id="copyRecruiterBtn" data-copy="Hi Abdullah — came across your QA / test automation profile and would love to connect regarding a [Role Title] role ([Remote / Hybrid in Lahore]). Share a quick overview or call time?">Copy recruiter note</button>
-</div>
-<blockquote class="starter-box">Hi Abdullah — came across your QA / test automation profile and would love to connect regarding a [Role Title] role ([Remote / Hybrid in Lahore]). Share a quick overview or call time?</blockquote>
-<p class="mono" style="font-size:.82rem;margin-top:12px;color:var(--mu)">abdullahsaleem857@gmail.com · +92 304 952 3688</p>
+<p class="collab-overlap">Based in Lahore (PKT · UTC+5). Flexible overlap windows for <strong>UK / EU</strong> mornings-to-afternoons and <strong>US (EST/PST)</strong> early morning or evening syncs.</p>
 </div>
 </div>
 </section>
@@ -916,6 +905,24 @@ try{navigator.clipboard.writeText(val).then(ok,function(){b.textContent="Select 
 catch(e){b.textContent="Select manually"}
 });
 });
+function updateLahoreClock(){
+var clockEl=$("#lahoreClock"),dateEl=$("#lahoreDate");
+if(!clockEl)return;
+var now=new Date();
+try{
+clockEl.textContent=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Karachi",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now);
+if(dateEl)dateEl.textContent=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Karachi",weekday:"short",month:"short",day:"numeric"}).format(now)+" · PKT (UTC+5)";
+}catch(e){
+var utcMs=now.getTime()+(now.getTimezoneOffset()*60000);
+var pkt=new Date(utcMs+(5*3600000));
+var h=pkt.getHours(),m=pkt.getMinutes(),s=pkt.getSeconds();
+var ap=h>=12?"PM":"AM";h=h%12||12;
+var pad=function(n){return n<10?"0"+n:String(n)};
+clockEl.textContent=pad(h)+":"+pad(m)+":"+pad(s)+" "+ap;
+}
+}
+updateLahoreClock();
+setInterval(updateLahoreClock,1000);
 show(location.hash.slice(1));
 /* Theme preference: saved locally in this browser only */
 var themeButton=$("#themeToggle");
