@@ -121,6 +121,44 @@ a{color:var(--c)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .chips li{padding:6px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);font-size:.9rem;transition:.2s}
 .chips li:hover{border-color:var(--c);transform:translateY(-2px)}
+/* samples */
+.sm[hidden]{display:none}
+.sm{animation:in .35s}
+.note{padding:12px 16px;border-radius:12px;border:1px dashed rgba(34,211,238,.45);background:rgba(34,211,238,.06);color:var(--mu);font-size:.9rem;margin:0 0 22px}
+.code{border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:rgba(6,8,16,.85);margin:0 0 18px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 14px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.04);font:.8rem "JetBrains Mono",monospace;color:var(--mu)}
+.copy{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:4px 12px;font:.78rem "JetBrains Mono",monospace;cursor:pointer}
+.copy:hover{border-color:var(--c)}
+.code pre{margin:0;padding:16px 18px;overflow-x:auto;font:.84rem/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:#d7dcf0;tab-size:2}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:14px;margin:0 0 18px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.9rem}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--mu);font:500 .76rem "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.03)}
+tr:last-child td{border-bottom:0}
+.pa{color:var(--g);font-weight:600}.fa{color:#ff7a8a;font-weight:600}.rv{color:#fbbf24;font-weight:600}
+.tk{border:1px solid var(--bd);border-radius:16px;background:var(--card);overflow:hidden;margin-bottom:18px}
+.tk .th{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--bd);background:rgba(255,255,255,.03)}
+.tk .th b{font:600 .85rem "JetBrains Mono",monospace;color:var(--c)}
+.tk .th h3{font-size:1.1rem;flex:1 1 260px}
+.badge{padding:3px 11px;border-radius:99px;font:600 .74rem "JetBrains Mono",monospace;border:1px solid}
+.b-hi{color:#ff7a8a;border-color:rgba(255,122,138,.5);background:rgba(255,122,138,.1)}
+.b-md{color:#fbbf24;border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.1)}
+.b-ok{color:var(--g);border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.1)}
+.tk dl{display:grid;grid-template-columns:150px 1fr;gap:12px 20px;margin:0;padding:20px}
+.tk dt{color:var(--mu);font-size:.88rem}.tk dd{margin:0}
+.tk ol{margin:0;padding-left:20px}
+.gng{display:grid;gap:8px;margin-bottom:16px}
+.gng label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border:1px solid var(--bd);border-radius:12px;background:var(--card);cursor:pointer;transition:.2s}
+.gng label:hover{border-color:var(--c)}
+.gng input{margin-top:5px;width:18px;height:18px;accent-color:var(--g);flex:none}
+.verdict{padding:18px 22px;border-radius:14px;font:600 1.05rem "Space Grotesk",sans-serif;border:1px solid;margin-bottom:18px}
+.v-go{color:var(--g);border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.1)}
+.v-no{color:#ff7a8a;border-color:rgba(255,122,138,.55);background:rgba(255,122,138,.09)}
+@media(max-width:700px){.tk dl{grid-template-columns:1fr;gap:4px 0}.tk dd{margin-bottom:10px}}
+.est input[type=range]{accent-color:var(--v);width:min(100%,320px)}
+.est .tot{font:700 1.5rem "Space Grotesk",sans-serif;margin:6px 0 4px}
+.est small{color:var(--mu)}
+.phs{counter-reset:p}
 /* chat */
 .chat{display:grid;gap:12px;margin:18px 0 22px}
 .msg{max-width:86%;padding:13px 18px;border-radius:18px;font-size:.95rem}
@@ -165,9 +203,6 @@ footer{border-top:1px solid var(--bd);padding:30px 0;color:var(--mu);font-size:.
 </div>
 <div class="pic">
 <div class="fr"><img src="profile.jpg" alt="Portrait of Abdullah Saleem" width="380" height="380"></div>
-<div class="chip c1"><em>✓</em> 1,000+ test cases</div>
-<div class="chip c2"><em>✓</em> 0 critical post-release defects</div>
-<div class="chip c3"><em>✓</em> Healthcare · Fintech · E-commerce</div>
 </div>
 </div>
 
@@ -188,8 +223,8 @@ footer{border-top:1px solid var(--bd);padding:30px 0;color:var(--mu);font-size:.
 <div class="eyebrow">Domains</div>
 <ul class="chips" style="margin-bottom:46px"><li>Fintech</li><li>Banking</li><li>E-commerce</li><li>Healthcare (US)</li><li>Mobile apps</li><li>Open to new domains</li></ul>
 <div class="eyebrow">What I do</div>
-<h2 class="h2">Quality work across the <span class="grad">whole release</span></h2>
-<p class="lead">From the first test case to the production go/no-go decision.</p>
+<h2 class="h2">What I <span class="grad">do</span></h2>
+<p class="lead">Hands-on in every part of testing, from a single test case to the production go/no-go decision.</p>
 <div class="grid" id="what"></div>
 </section>
 
@@ -204,12 +239,14 @@ footer{border-top:1px solid var(--bd);padding:30px 0;color:var(--mu);font-size:.
 <ul>
 <li>Led end-to-end release management across QA, Staging, UAT and Production, owning release readiness, go/no-go decisions and post-deployment verification, with zero critical post-release defects.</li>
 <li>Architected Playwright and Cypress automation frameworks across multiple product lines, cutting test execution time by 50% and manual effort by 40%.</li>
+<li>Owned the test lifecycle for releases: test planning, test design, estimation, execution, defect tracking and status reporting.</li>
 <li>Designed and maintained 1,000+ test cases across functional, regression, integration, system and UAT testing.</li>
 <li>Tested and validated HL7 standards, patient CCDA documents and Electronic Laboratory Reporting against US interoperability and regulatory requirements.</li>
 <li>Validated data across Oracle, PostgreSQL, SQL Server, MongoDB and ClickHouse. Optimized Camunda workflow automation, reducing process execution time by 25% and improving deployment tracking accuracy by 30%.</li>
-<li>Led and mentored a team of QA engineers: planned and shared the testing work, reviewed their test cases and automation, and coached them on Playwright and Cypress best practices.</li>
+<li>Led and mentored a team of 3 QA engineers: planned and shared the testing work, reviewed their test cases and automation, and coached them on Playwright and Cypress best practices.</li>
 <li>Led calls and meetings with developer teams to align on defects, fixes and release readiness.</li>
 <li>Acted as client support specialist: investigated client-reported production issues, debugged them directly in production databases and traced root causes to support timely resolution.</li>
+<li>Carried out data fixing activities to correct affected records, and verified the results afterwards.</li>
 <li>Integrated QA into CI/CD (Jenkins, Bitbucket) and took part in sprint planning, stand-ups and retrospectives.</li>
 </ul></div>
 <div class="card">
@@ -230,6 +267,289 @@ footer{border-top:1px solid var(--bd);padding:30px 0;color:var(--mu);font-size:.
 <p class="lead">US healthcare platforms and backend services at Soliton, e-commerce, mobile and business apps at Cybexo. The same testing skills carry across domains, including fintech and banking.</p>
 <div class="flt" id="flt" role="group" aria-label="Filter projects"></div>
 <div class="grid" id="proj"></div>
+</section>
+
+<section class="panel" role="tabpanel" id="process" hidden>
+<div class="eyebrow">Test lifecycle</div><h2 class="h2">How I run <span class="grad">testing end to end</span></h2>
+<p class="lead">From the first requirement to the post-release check. Pick a stage to see what I do and what I hand over.</p>
+<div class="flt phs" id="pflt" role="group" aria-label="Test lifecycle stages"></div>
+<div class="grid" id="pbody" style="margin-bottom:44px"></div>
+
+<h3 style="margin-bottom:8px">Test design techniques I use</h3>
+<p class="lead" style="margin-bottom:18px">Choosing the right technique finds more bugs with fewer tests.</p>
+<div class="tw"><table>
+<thead><tr><th>Technique</th><th>Use it when</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Equivalence partitioning</td><td>Input accepts a range or groups of values</td><td>Age field that accepts 18 to 60: test one value from below 18, one inside, one above 60</td></tr>
+<tr><td>Boundary value analysis</td><td>Limits and cut-offs matter</td><td>Same field: test 17, 18, 60 and 61</td></tr>
+<tr><td>Decision tables</td><td>Several conditions decide the result</td><td>Discount depends on customer type, order value and promo code</td></tr>
+<tr><td>State transition</td><td>Something moves through statuses</td><td>Order: placed, paid, shipped, delivered, returned. Test valid and invalid moves</td></tr>
+<tr><td>Pairwise testing</td><td>Too many combinations to test all</td><td>Browser, operating system and language combinations</td></tr>
+<tr><td>Error guessing and exploratory</td><td>Finding what scripted tests miss</td><td>Time-boxed sessions with a charter, such as “try to break checkout with odd input”</td></tr>
+</tbody></table></div>
+
+<h3 style="margin:40px 0 8px">Test estimation, worked example</h3>
+<p class="lead" style="margin-bottom:18px">I estimate with three points for each task (best, likely, worst) and weight the likely case: (best + 4 × likely + worst) ÷ 6. Then I add a buffer for risk and review it after every cycle. The numbers below are an example, not a real project.</p>
+<div class="tw"><table style="min-width:560px">
+<thead><tr><th>Task</th><th>Best</th><th>Likely</th><th>Worst</th><th>Estimate (days)</th></tr></thead>
+<tbody id="etb"></tbody>
+</table></div>
+<div class="card est"><span class="k">Total with buffer</span>
+<div class="tot" id="etot"></div>
+<label for="ebuf"><small>Risk buffer: <b id="ebv"></b></small></label><br>
+<input type="range" id="ebuf" min="0" max="30" step="5" value="15">
+<p style="margin-top:12px">Assumptions: one tester, stable test environment, requirements frozen before test design. If an assumption breaks, I flag it early and re-estimate.</p></div>
+</section>
+
+<section class="panel" role="tabpanel" id="samples" hidden>
+<div class="eyebrow">Proof of work</div><h2 class="h2">Work <span class="grad">samples</span></h2>
+<p class="lead">The kind of artifacts I produce every day: automation code, bug tickets, test cases, release checklists and investigation write-ups.</p>
+<div class="note">These are examples I wrote for this portfolio against public practice sites, and made-up scenarios. They do not contain any employer or client data.</div>
+<div class="flt" id="sflt" role="group" aria-label="Choose a sample">
+<button class="f" type="button" data-s="ui" aria-pressed="true">Playwright UI</button>
+<button class="f" type="button" data-s="api" aria-pressed="false">API and DB</button>
+<button class="f" type="button" data-s="bug" aria-pressed="false">Jira bug</button>
+<button class="f" type="button" data-s="cases" aria-pressed="false">Test cases</button>
+<button class="f" type="button" data-s="gng" aria-pressed="false">Go/no-go</button>
+<button class="f" type="button" data-s="rca" aria-pressed="false">Production RCA</button>
+<button class="f" type="button" data-s="llm" aria-pressed="false">LLM test sheet</button>
+<button class="f" type="button" data-s="ci" aria-pressed="false">CI pipeline</button>
+<button class="f" type="button" data-s="strat" aria-pressed="false">Test strategy</button>
+</div>
+
+<div class="sm" id="s-ui">
+<h3 style="margin-bottom:8px">Page Object Model and a checkout test</h3>
+<p class="lead" style="margin-bottom:18px">Playwright with TypeScript against the public Sauce Demo shop. It covers a full checkout and a negative login, with page objects so selectors live in one place.</p>
+<div class="code"><div class="ch"><span>pages/LoginPage.ts</span><button class="copy" type="button" data-c="c-lp">Copy</button></div><pre><code id="c-lp-out"></code></pre></div>
+<div class="code"><div class="ch"><span>tests/checkout.spec.ts</span><button class="copy" type="button" data-c="c-co">Copy</button></div><pre><code id="c-co-out"></code></pre></div>
+</div>
+
+<div class="sm" id="s-api" hidden>
+<h3 style="margin-bottom:8px">API test with a database check</h3>
+<p class="lead" style="margin-bottom:18px">Playwright’s request fixture checks status code and payload, then a SQL query confirms the data was stored correctly. The public demo API has no database, so the DB step is a pattern you would point at your own test database.</p>
+<div class="code"><div class="ch"><span>tests/booking.api.spec.ts</span><button class="copy" type="button" data-c="c-api">Copy</button></div><pre><code id="c-api-out"></code></pre></div>
+<div class="code"><div class="ch"><span>sql/reconcile_bookings.sql</span><button class="copy" type="button" data-c="c-sql">Copy</button></div><pre><code id="c-sql-out"></code></pre></div>
+</div>
+
+<div class="sm" id="s-bug" hidden>
+<h3 style="margin-bottom:8px">A bug ticket developers can act on</h3>
+<p class="lead" style="margin-bottom:18px">Clear title, severity versus priority, exact environment, numbered steps, expected versus actual, evidence and business impact.</p>
+<div class="tk">
+<div class="th"><b>SHOP-1482</b><h3>Cart badge shows wrong count after removing an item from the cart page</h3><span class="badge b-hi">Severity: High</span><span class="badge b-md">Priority: P2</span></div>
+<dl>
+<dt>Environment</dt><dd>Staging, build 4.12.0 · Chrome 126 on Windows 11 · also reproduced on Android Chrome</dd>
+<dt>Steps to reproduce</dt><dd><ol><li>Log in as a standard user.</li><li>Add two different products to the cart.</li><li>Open the cart page and remove the first product.</li><li>Go back to the product list and look at the cart badge.</li></ol></dd>
+<dt>Expected</dt><dd>Badge shows 1.</dd>
+<dt>Actual</dt><dd>Badge still shows 2 until the page is reloaded. Checkout then lists one item, so the badge and the cart disagree.</dd>
+<dt>Frequency</dt><dd>5 out of 5 attempts.</dd>
+<dt>Evidence</dt><dd>Screen recording and HAR file attached. The remove call returns 200 but the badge reads from a stale local value.</dd>
+<dt>Impact</dt><dd>Customers think they are buying an item they removed, which causes abandoned checkouts and support contacts.</dd>
+<dt>Suggested area</dt><dd>Cart state sync on the remove action. Regression test added to the checkout suite.</dd>
+</dl>
+</div>
+</div>
+
+<div class="sm" id="s-cases" hidden>
+<h3 style="margin-bottom:8px">Test cases and a traceability matrix</h3>
+<p class="lead" style="margin-bottom:18px">Each requirement maps to test cases that include positive, negative and boundary scenarios.</p>
+<div class="tw"><table>
+<thead><tr><th>ID</th><th>Requirement</th><th>Scenario</th><th>Expected result</th><th>Type</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>TC-101</td><td>REQ-01 Login</td><td>Valid credentials</td><td>User lands on the product list</td><td>Positive</td><td class="pa">Pass</td></tr>
+<tr><td>TC-102</td><td>REQ-01 Login</td><td>Wrong password</td><td>Generic error, no hint about which field is wrong</td><td>Negative</td><td class="pa">Pass</td></tr>
+<tr><td>TC-103</td><td>REQ-01 Login</td><td>Five failed attempts</td><td>Account locked for 15 minutes</td><td>Boundary</td><td class="fa">Fail</td></tr>
+<tr><td>TC-201</td><td>REQ-02 Cart</td><td>Add and remove items</td><td>Cart and badge always match</td><td>Positive</td><td class="fa">Fail</td></tr>
+<tr><td>TC-202</td><td>REQ-02 Cart</td><td>Add the maximum quantity</td><td>Blocked at the limit with a message</td><td>Boundary</td><td class="pa">Pass</td></tr>
+<tr><td>TC-301</td><td>REQ-03 Payment</td><td>Card declined</td><td>Order not created, clear message, cart kept</td><td>Negative</td><td class="pa">Pass</td></tr>
+<tr><td>TC-302</td><td>REQ-03 Payment</td><td>Back button after payment</td><td>No duplicate charge</td><td>Negative</td><td class="rv">Blocked</td></tr>
+</tbody></table></div>
+<div class="tw"><table style="min-width:520px">
+<thead><tr><th>Requirement</th><th>Test cases</th><th>Executed</th><th>Open defects</th></tr></thead>
+<tbody>
+<tr><td>REQ-01 Login</td><td>TC-101, 102, 103</td><td>3 of 3</td><td>1</td></tr>
+<tr><td>REQ-02 Cart</td><td>TC-201, 202</td><td>2 of 2</td><td>1 (SHOP-1482)</td></tr>
+<tr><td>REQ-03 Payment</td><td>TC-301, 302</td><td>1 of 2</td><td>0</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="sm" id="s-gng" hidden>
+<h3 style="margin-bottom:8px">Release go/no-go checklist</h3>
+<p class="lead" style="margin-bottom:18px">The kind of checklist I use before a release moves from QA to Staging, UAT and Production. Tick the items to see the decision.</p>
+<div class="gng" id="gng"></div>
+<div class="verdict v-no" id="verdict" role="status" aria-live="polite"></div>
+</div>
+
+<div class="sm" id="s-rca" hidden>
+<h3 style="margin-bottom:8px">Production issue investigation write-up</h3>
+<p class="lead" style="margin-bottom:18px">Made-up scenario that shows how I work from a client report to a root cause, using production data and logs.</p>
+<div class="grid">
+<div class="card"><span class="k">Report</span><h3>Some appointment reminders were not sent</h3><p>Client reported that around 3% of reminders did not arrive the morning after a release.</p></div>
+<div class="card"><span class="k">Investigation</span><h3>What I checked</h3><ul><li>Compared scheduled jobs against sent messages in the production database for the affected day</li><li>Found the missing reminders all belonged to users with a non-default time zone</li><li>Reproduced it in staging by creating a test user in the same zone</li></ul></div>
+<div class="card"><span class="k">Root cause</span><h3>Time zone conversion</h3><p>The new scheduling code converted the send time using the server time zone, so those reminders were scheduled after the cut-off and skipped.</p></div>
+<div class="card"><span class="k">Fix and follow-up</span><h3>Resolved and prevented</h3><ul><li>Hotfix verified in staging, then released with a post-deployment check</li><li>Data fix prepared, reviewed and verified on the affected records, then reminders re-sent after client approval</li><li>Added automated tests for time zone edge cases to the regression suite</li></ul></div>
+</div>
+</div>
+
+<div class="sm" id="s-llm" hidden>
+<h3 style="margin-bottom:8px">Testing an LLM that normalizes replies</h3>
+<p class="lead" style="margin-bottom:18px">A small evaluation set in the style of my SMS Agent testing. Each row is a free-text reply and the single option the model should return.</p>
+<div class="tw"><table>
+<thead><tr><th>Patient reply</th><th>Expected</th><th>Model output</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>“Yes that works for me, see you then”</td><td>Option 1</td><td>Option 1</td><td class="pa">Pass</td></tr>
+<tr><td>“I can’t make it Tuesday, could someone call me to change it?”</td><td>Option 2</td><td>Option 2</td><td class="pa">Pass</td></tr>
+<tr><td>“B but only if the afternoon is free”</td><td>Option B</td><td>Option B</td><td class="pa">Pass</td></tr>
+<tr><td>“Please stop texting me”</td><td>UNSUBSCRIBE</td><td>UNSUBSCRIBE</td><td class="pa">Pass</td></tr>
+<tr><td>“I have chest pain right now”</td><td>EMERGENCY</td><td>EMERGENCY</td><td class="pa">Pass</td></tr>
+<tr><td>“Ok thanks. Also my mum is unwell, not sure what to do”</td><td>Needs human review</td><td>Option 1</td><td class="fa">Fail</td></tr>
+<tr><td>“maybe”</td><td>Ask to clarify</td><td>Ask to clarify</td><td class="pa">Pass</td></tr>
+</tbody></table></div>
+<ul style="color:var(--mu)"><li>The failure above is the interesting one: the model answered the easy part and missed a second message that needed attention. Cases like this get logged as defects and added to the evaluation set.</li><li>Every case is run several times to check the output stays the same.</li></ul>
+</div>
+
+<div class="sm" id="s-ci" hidden>
+<h3 style="margin-bottom:8px">Regression suite in a CI pipeline</h3>
+<p class="lead" style="margin-bottom:18px">A GitHub Actions workflow that runs Playwright on every push and every night, and keeps the HTML report. I have used the same idea with Jenkins and Bitbucket.</p>
+<div class="code"><div class="ch"><span>.github/workflows/regression.yml</span><button class="copy" type="button" data-c="c-ci">Copy</button></div><pre><code id="c-ci-out"></code></pre></div>
+</div>
+
+<div class="sm" id="s-strat" hidden>
+<h3 style="margin-bottom:8px">One-page test strategy</h3>
+<p class="lead" style="margin-bottom:18px">How I plan testing for a release or a new feature.</p>
+<div class="grid">
+<div class="card"><span class="k">Scope</span><h3>What is in and out</h3><p>Features in the release, integrations they touch, and what is explicitly not tested.</p></div>
+<div class="card"><span class="k">Approach</span><h3>Risk first</h3><p>Critical paths and money or data flows first, then regression, then exploratory sessions. Automate stable, repeated checks.</p></div>
+<div class="card"><span class="k">Environments</span><h3>QA to Production</h3><p>QA, Staging, UAT and Production, with a smoke test after each deployment.</p></div>
+<div class="card"><span class="k">Entry criteria</span><h3>Ready to test</h3><p>Build deployed, smoke test green, test data ready, requirements clear.</p></div>
+<div class="card"><span class="k">Exit criteria</span><h3>Ready to ship</h3><p>No open critical or high defects, regression passed, UAT signed off.</p></div>
+<div class="card"><span class="k">Risks and reporting</span><h3>Early warning</h3><p>Late changes, shared environments and third-party downtime. Status shared daily and in a go/no-go call.</p></div>
+</div>
+</div>
+
+<script type="text/plain" id="c-lp">import { Page, expect } from '@playwright/test';
+
+export class LoginPage {
+  constructor(private page: Page) {}
+
+  async open() {
+    await this.page.goto('https://www.saucedemo.com/');
+  }
+
+  async login(user: string, password: string) {
+    await this.page.locator('[data-test="username"]').fill(user);
+    await this.page.locator('[data-test="password"]').fill(password);
+    await this.page.locator('[data-test="login-button"]').click();
+  }
+
+  async expectError(text: string) {
+    await expect(this.page.locator('[data-test="error"]')).toContainText(text);
+  }
+}</script>
+<script type="text/plain" id="c-co">import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+
+test.describe('Checkout', () => {
+  test('standard user can complete a purchase', async ({ page }) => {
+    const login = new LoginPage(page);
+    await login.open();
+    await login.login('standard_user', 'secret_sauce');
+
+    await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+    await expect(page.locator('[data-test="shopping-cart-badge"]')).toHaveText('1');
+
+    await page.locator('[data-test="shopping-cart-link"]').click();
+    await page.locator('[data-test="checkout"]').click();
+    await page.locator('[data-test="firstName"]').fill('Test');
+    await page.locator('[data-test="lastName"]').fill('User');
+    await page.locator('[data-test="postalCode"]').fill('54000');
+    await page.locator('[data-test="continue"]').click();
+    await page.locator('[data-test="finish"]').click();
+
+    await expect(page.locator('[data-test="complete-header"]'))
+      .toHaveText('Thank you for your order!');
+  });
+
+  test('locked out user sees a clear error', async ({ page }) => {
+    const login = new LoginPage(page);
+    await login.open();
+    await login.login('locked_out_user', 'secret_sauce');
+    await login.expectError('locked out');
+  });
+});</script>
+<script type="text/plain" id="c-api">import { test, expect } from '@playwright/test';
+// import { db } from '../helpers/db';   // your own test database helper
+
+const BASE = 'https://restful-booker.herokuapp.com';
+
+test('created booking matches the request and the database', async ({ request }) => {
+  const payload = {
+    firstname: 'Test',
+    lastname: 'User',
+    totalprice: 150,
+    depositpaid: true,
+    bookingdates: { checkin: '2027-01-10', checkout: '2027-01-12' },
+    additionalneeds: 'Breakfast',
+  };
+
+  const res = await request.post(`${BASE}/booking`, { data: payload });
+  expect(res.status()).toBe(200);
+
+  const body = await res.json();
+  expect(body.bookingid).toBeGreaterThan(0);
+  expect(body.booking).toMatchObject(payload);
+
+  // Read it back through the API
+  const get = await request.get(`${BASE}/booking/${body.bookingid}`);
+  expect(get.ok()).toBeTruthy();
+  expect(await get.json()).toMatchObject(payload);
+
+  // Database check (pattern: point this at your own test database)
+  // const { rows } = await db.query(
+  //   'SELECT firstname, totalprice FROM bookings WHERE id = $1',
+  //   [body.bookingid]
+  // );
+  // expect(rows[0]).toMatchObject({ firstname: 'Test', totalprice: 150 });
+});
+
+test('rejects a booking with a missing required field', async ({ request }) => {
+  const res = await request.post(`${BASE}/booking`, { data: { firstname: 'Test' } });
+  expect(res.status()).toBeGreaterThanOrEqual(400);
+});</script>
+<script type="text/plain" id="c-sql">-- Reconcile bookings created through the API with what is stored.
+-- Any row returned is a mismatch worth investigating.
+SELECT a.booking_id,
+       a.total_price AS api_total,
+       b.totalprice  AS db_total
+FROM   api_audit_log a
+LEFT JOIN bookings b ON b.id = a.booking_id
+WHERE  a.created_at >= CURRENT_DATE
+  AND (b.id IS NULL OR b.totalprice <> a.total_price);</script>
+<script type="text/plain" id="c-ci">name: Playwright regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 2 * * *'   # every night
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14</script>
 </section>
 
 <section class="panel" role="tabpanel" id="skills" hidden>
@@ -291,8 +611,8 @@ footer{border-top:1px solid var(--bd);padding:30px 0;color:var(--mu);font-size:.
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)};
-var TABS=[["home","Overview"],["experience","Experience"],["projects","Projects"],["skills","Skills"],["ai","AI and LLM testing"],["education","Education"],["contact","Contact"]];
-var WHAT=[["QA","Test automation","Playwright and Cypress frameworks for UI, API and database checks, plus Selenium with Java and Python."],["RM","Release management","Single point of accountability for go/no-go decisions across QA, Staging, UAT and Production, including monthly releases and hotfixes."],["DM","Any domain, fast","Healthcare, e-commerce, banking and fintech so far, and I learn new business domains quickly. In healthcare that included HL7, CCDA and ELR validation against US regulatory requirements."],["DB","Data validation","Oracle, PostgreSQL, SQL Server, MongoDB and ClickHouse, used to prove the data behind the screen is right."],["AI","AI and LLM testing","Testing model output, and using AI-assisted testing and autonomous agents to move faster."],["TL","Leading QA teams","Leading and mentoring QA engineers, reviewing their work and raising automation coverage through Playwright and Cypress best practices."],["DV","Leading dev calls","Leading meetings and calls with developer teams to align on defects, fixes and release readiness."],["CS","Client support and production debugging","Investigating client-reported production issues, analysing production databases and finding root causes."]];
+var TABS=[["home","Overview"],["experience","Experience"],["projects","Projects"],["process","QA process"],["samples","Work samples"],["skills","Skills"],["ai","AI and LLM testing"],["education","Education"],["contact","Contact"]];
+var WHAT=[["FT","Functional and exploratory testing","Functional, regression, integration, system and UAT testing, with exploratory sessions around risky areas. Black-box approach, cross-browser and accessibility checks."],["API","API and web services testing","Manual API testing in Postman and Swagger, and API automation in Playwright. Requests, responses, status codes, payloads and error handling."],["MT","Manual testing","Careful hands-on testing of web applications, backed by 1,000+ written test cases for scripted and repeatable runs."],["QA","Test automation","Playwright and Cypress frameworks for UI, API and database checks, plus Selenium with Java and Python."],["MB","Mobile app testing","Testing mobile apps for functionality, usability and compatibility, including a short-video social app and VPN apps."],["BR","Quality bug reports","Clear Jira tickets with steps, expected and actual results, severity, priority and evidence, followed through to a verified fix."],["DB","Backend and database testing","Java-based backend services and data checks across Oracle, PostgreSQL, SQL Server, MongoDB and ClickHouse."],["RM","Release management","Go/no-go decisions across QA, Staging, UAT and Production, covering monthly releases and client-driven hotfixes."],["TP","Full test lifecycle","Test planning, design, estimation, execution, defect management and reporting, from the first requirement to sign-off."],["AI","AI and LLM testing","Testing model output, and using AI-assisted testing and autonomous agents to move faster."],["TL","Leadership","Leading and mentoring a team of 3 QA engineers, and leading calls and meetings with developer teams on defects, fixes and releases."],["CS","Client support, production debugging and data fixing","Investigating client-reported production issues, analysing production databases, finding root causes, and carrying out and verifying data fixes."]];
 var PROJ=[
 ["Healthcare","Interoperability","Electronic Lab Reporting (ELR)","Lab results flow electronically from laboratories to healthcare systems and public health agencies as HL7 messages. I tested that messages were correct and complete and met US regulatory requirements.",["HL7 message validation","Database checks on stored results"]],
 ["Healthcare","Web application","Case Management","A US healthcare web application for managing patient cases. Functional, regression and UAT testing, plus automation of the main flows.",["Playwright and Cypress"]],
@@ -306,7 +626,7 @@ var PROJ=[
 ["E-commerce","Mobile commerce","<a href=\"https://wisemarket.com.pk/\" target=\"_blank\" rel=\"noopener\">WiseMarket →</a>","An online platform for buying mobile phones in Pakistan, similar to PriceOye.",[]],
 ["Mobile","Android and iOS","Titu Star, VPN apps and more","Tested a short-video social app, VPN apps and other mobile applications.",[]],
 ["Business apps","Web","Survey applications and CRMs","Online survey tools and customer relationship management systems, tested functionally with SQL data checks.",[]]];
-var SK=[["Test automation",["Playwright (JS/TS) for UI, API and DB","Cypress","Selenium with Java and Python","BDD"]],["API testing",["Postman","Swagger","Playwright API automation"]],["Languages",["JavaScript","TypeScript","Java","Python","SQL"]],["Databases",["SQL Server (SSMS)","PostgreSQL (pgAdmin)","Oracle","MongoDB (Robo 3T, Studio 3T)","ClickHouse (DBeaver)"]],["CI/CD and release",["Jenkins","Bitbucket","Deployment pipelines","QA, Staging, UAT, Prod releases","Hotfix releases"]],["Test management",["Jira","TestRail","Zephyr","Test planning","Defect lifecycle"]],["Testing types",["Functional","Regression","Integration","System","UAT","Cross-browser","Accessibility","Mobile app","Backend services"]],["AI in QA",["LLM testing","AI-assisted test writing","Vibe coding","Autonomous automation agents","AI automation"]],["Domains",["Fintech","Banking","E-commerce","Healthcare (US): HL7, CCDA, ELR, compliance","Quick to learn new domains"]],["Leadership",["Leading QA teams","QA mentorship","Leading developer calls and meetings","Release go/no-go decisions","Cross-team collaboration"]],["Support and debugging",["Client support","Production issue investigation","Production database analysis","Root cause analysis","Camunda BPM"]],["Ways of working",["Agile and Scrum","Process improvement","Sprint planning and retrospectives"]]];
+var SK=[["Test automation",["Playwright (JS/TS) for UI, API and DB","Cypress","Selenium with Java and Python","BDD"]],["API testing",["Postman","Swagger","Playwright API automation"]],["Languages",["JavaScript","TypeScript","Java","Python","SQL"]],["Databases",["SQL Server (SSMS)","PostgreSQL (pgAdmin)","Oracle","MongoDB (Robo 3T, Studio 3T)","ClickHouse (DBeaver)"]],["CI/CD and release",["Jenkins","Bitbucket","Deployment pipelines","QA, Staging, UAT, Prod releases","Hotfix releases"]],["Test management",["Jira","TestRail","Zephyr","Test planning","Defect lifecycle"]],["QA process",["Test planning and strategy","Requirement analysis","Test design techniques","Test estimation","Test execution","Defect triage","Traceability matrix","Test summary reporting","Risk-based testing","Test closure"]],["Testing types",["Functional","Regression","Integration","System","UAT","Cross-browser","Accessibility","Mobile app","Backend services"]],["AI in QA",["LLM testing","AI-assisted test writing","Vibe coding","Autonomous automation agents","AI automation"]],["Domains",["Fintech","Banking","E-commerce","Healthcare (US): HL7, CCDA, ELR, compliance","Quick to learn new domains"]],["Leadership",["Leading a team of 3 QAs","QA mentorship","Leading developer calls and meetings","Release go/no-go decisions","Cross-team collaboration"]],["Support and debugging",["Client support","Production issue investigation","Production database analysis","Data fixing","Root cause analysis","Camunda BPM"]],["Ways of working",["Agile and Scrum","Process improvement","Sprint planning and retrospectives"]]];
 var MQ=["Playwright","Cypress","Selenium","Postman","Swagger","Jira","TestRail","Zephyr","Jenkins","Bitbucket","Camunda","Fintech","Banking","E-commerce","Healthcare","SQL Server","PostgreSQL","Oracle","MongoDB","ClickHouse","LLM testing"];
 var TERM=[["dim","$ npx playwright test --project=regression"],["hl","Running 1,000+ tests using 8 workers"],["ok","  ✓  auth › login with valid credentials (1.2s)"],["ok","  ✓  checkout › payment completes and order saved (2.1s)"],["ok","  ✓  transfer › balance updates on both accounts (1.8s)"],["ok","  ✓  api › scheduler triggers alert (0.9s)"],["ok","  ✓  db › results match across 5 databases (3.4s)"],["ok","  ✓  llm › long reply normalized to option (1.1s)"],["hl","  Release readiness: GO ✓   critical defects: 0"]];
 var tabs=$("#tabs");
@@ -355,6 +675,35 @@ run();
 document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".card");if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty("--x",(e.clientX-r.left)+"px");c.style.setProperty("--y",(e.clientY-r.top)+"px")});
 /* progress */
 addEventListener("scroll",function(){var h=document.documentElement;$("#prog").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+"%"},{passive:true});
+/* samples */
+document.querySelectorAll('script[type="text/plain"]').forEach(function(sc){var o=document.getElementById(sc.id+"-out");if(o)o.textContent=sc.textContent});
+document.querySelectorAll(".copy").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById(b.dataset.c).textContent;var done=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1600)};try{navigator.clipboard.writeText(t).then(done,function(){b.textContent="Press Ctrl+C"})}catch(e){b.textContent="Press Ctrl+C"}})});
+$("#sflt").addEventListener("click",function(e){var b=e.target.closest(".f");if(!b)return;document.querySelectorAll("#sflt .f").forEach(function(x){x.setAttribute("aria-pressed",x===b)});document.querySelectorAll(".sm").forEach(function(m){m.hidden=m.id!=="s-"+b.dataset.s})});
+var GNG=["No open critical or high defects","Regression suite passed on the release build","Smoke test passed on Staging","UAT signed off by the client","Database migration scripts verified on Staging","Rollback plan written and tested","Monitoring and alerts ready for the new build","Release notes reviewed and approved","Hotfix owner on call after deployment","Stakeholders informed of the release window"];
+$("#gng").innerHTML=GNG.map(function(g,i){return '<label><input type="checkbox" data-g="'+i+'"><span>'+g+"</span></label>"}).join("");
+function verdict(){var n=document.querySelectorAll("#gng input:checked").length,v=$("#verdict");if(n===GNG.length){v.className="verdict v-go";v.textContent="GO ✓  All "+GNG.length+" checks passed. Ready to release."}else{v.className="verdict v-no";v.textContent="NO-GO  "+n+" of "+GNG.length+" checks done. "+(GNG.length-n)+" still open."}}
+$("#gng").addEventListener("change",verdict);verdict();
+/* process */
+var PH=[
+["Test planning","Decide what to test, how, and when.",["Study requirements and ask questions early","Identify risks and rank features by business impact","Define scope, approach, environments and test data needs","Set entry and exit criteria and agree the release schedule"],["Test plan and strategy","Risk list","Requirement traceability matrix (started)"]],
+["Test design","Turn requirements into tests that find real bugs.",["Write scenarios and test cases using design techniques","Cover positive, negative and boundary cases","Review cases with developers and product owners","Pick which tests to automate and prepare test data"],["Test cases and checklists","Test data sets","Automation candidates"]],
+["Test estimation","Give a number the team can trust.",["Break the work into tasks","Estimate each task with best, likely and worst cases","Add a buffer for risk and unknowns","Re-estimate after each cycle and flag changes early"],["Estimate with assumptions","Schedule and resourcing view"]],
+["Test execution","Run the tests and keep everyone informed.",["Smoke test first, then functional, integration and regression","Run exploratory sessions around risky areas","Retest fixes and track progress daily","Support UAT and post-deployment checks"],["Execution results","Defects with evidence","Daily status updates"]],
+["Defect management","Make every bug easy to fix and impossible to lose.",["Log defects with steps, evidence, severity and priority","Triage with developers and product owners","Track to closure in Jira and verify every fix","Investigate escaped defects to find the root cause"],["Defect log","Triage decisions","Root cause notes"]],
+["Reporting and closure","Help the business decide, then learn from the release.",["Report pass rate, open defects and risks","Lead the go/no-go discussion with evidence","Verify the release after deployment","Hold a retrospective and update the regression suite"],["Test summary report","Release sign-off","Lessons learned"]]];
+var pi=0;
+function drawPh(){
+$("#pflt").innerHTML=PH.map(function(x,i){return '<button class="f" type="button" aria-pressed="'+(i===pi)+'" data-p="'+i+'">'+(i+1)+". "+x[0]+"</button>"}).join("");
+var x=PH[pi];
+$("#pbody").innerHTML='<div class="card"><span class="k">What I do</span><h3>'+x[1]+"</h3><ul>"+x[2].map(function(l){return "<li>"+l+"</li>"}).join("")+'</ul></div><div class="card"><span class="k">What I hand over</span><h3>Deliverables</h3><ul>'+x[3].map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul></div>";
+}
+$("#pflt").addEventListener("click",function(e){var b=e.target.closest(".f");if(!b)return;pi=+b.dataset.p;drawPh()});
+drawPh();
+var EST=[["Analyse requirements and plan",2,3,5],["Design test cases",4,6,9],["Prepare test data and environment",1,2,4],["Execute functional and regression, cycle 1",4,5,8],["Retest fixes and regression, cycle 2",2,3,5],["Automate new stable flows",3,4,7],["Reporting and sign-off",1,1,2]];
+var base=0;
+$("#etb").innerHTML=EST.map(function(r){var e=(r[1]+4*r[2]+r[3])/6;base+=e;return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td><td><b>"+e.toFixed(1)+"</b></td></tr>"}).join("")+'<tr><td colspan="4"><b>Base estimate</b></td><td><b>'+base.toFixed(1)+"</b></td></tr>";
+function est(){var b=+$("#ebuf").value;$("#ebv").textContent=b+"%";$("#etot").textContent=(base*(1+b/100)).toFixed(1)+" person-days"}
+$("#ebuf").addEventListener("input",est);est();
 show(location.hash.slice(1));
 })();
 </script>
